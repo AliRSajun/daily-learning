@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Daily learning and challenge</title>
 <meta name="claude:search" content="A daily brain-exercise app with large text and big buttons. Each day a person reads one short lesson, plays one challenge that adapts to their level, then answers questions about what they learned. Three days a week can be longer sessions. A progress page charts levels and gives a weekly summary to copy and send. Yellow and deep teal with an illustrated picture for each topic. Also called a brain training game, daily quiz or memory practice.">
-<meta name="app-version" content="2">
+<meta name="app-version" content="3">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:'Atkinson Hyperlegible';font-weight:400;src:url(atkinson-hyperlegible-latin-400-normal.woff2) format('woff2');}
@@ -186,7 +186,7 @@ function recall(){
   const now=today().lesson,due=Object.keys(S.cards).filter(k=>S.cards[k].due<=key()&&byId[k.split(':')[0]]);
   const old=due.filter(k=>!k.startsWith(now+':')).sort((a,b)=>S.cards[a].due<S.cards[b].due?-1:1).slice(0,4);
   const q=[...old,...due.filter(k=>k.startsWith(now+':'))];let i=0,good=0;
-  const end=()=>{today().r=1;log('recall',good,q.length);save();show(`${top_()}<div class="sheet"><h1>That’s today finished</h1><p>You remembered ${good} of ${q.length}. ${good<q.length?'The ones you missed will come back tomorrow, which is how they stick.':'These questions will come back in a few days to keep them fresh.'}</p><button class="go" data-do="home">Back to home</button></div>`,{home})};
+  const end=()=>{today().r=1;log('recall',good,q.length);save();show(`${top_()}<div class="sheet"><h1>That’s today finished</h1><p>You remembered ${good} of ${q.length}. ${good<q.length?'The ones you missed will come back tomorrow, which is how they stick.':'New questions come back tomorrow, then less often each time you get them right.'}</p><button class="go" data-do="home">Back to home</button></div>`,{home})};
   const ask=()=>{
     if(i>=q.length)return end();
     const [id,n]=q[i].split(':'),[text,ans,...no]=byId[id].q[n];
