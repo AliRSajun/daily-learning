@@ -5,7 +5,7 @@ if (keyFile.exists()) keyFile.withInputStream { keys.load(it) }
 android {
     namespace "app.dailylearning"
     compileSdk 35
-    defaultConfig { applicationId "app.dailylearning"; minSdk 26; targetSdk 34; versionCode 2; versionName "1.1"
+    defaultConfig { applicationId "app.dailylearning"; minSdk 26; targetSdk 34; versionCode 3; versionName "1.2"
         // Where the app looks for a newer page (pageUrl in gradle.properties). Empty means never.
         buildConfigField "String", "PAGE_URL", "\"${findProperty('pageUrl') ?: ''}\"" }
     buildFeatures { buildConfig true }

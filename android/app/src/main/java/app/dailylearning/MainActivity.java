@@ -119,7 +119,13 @@ public class MainActivity extends Activity {
 
     @Override protected void onPause() { web.onPause(); super.onPause(); }
     @Override protected void onResume() { super.onResume(); web.onResume(); }
-    @Override protected void onDestroy() { web.destroy(); super.onDestroy(); }
+    /** The page is taken off the screen before it is shut down, as WebView asks. It is already off if it stopped too many times. */
+    @Override protected void onDestroy() {
+        ViewGroup parent = (ViewGroup) web.getParent();
+        if (parent != null) parent.removeView(web);
+        web.destroy();
+        super.onDestroy();
+    }
 
     private class Phone {
         @JavascriptInterface public void ready() {
