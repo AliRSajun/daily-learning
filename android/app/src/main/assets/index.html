@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Daily learning and challenge</title>
+<meta name="claude:search" content="A daily brain-exercise app with large text and big buttons. Each day a person reads one short lesson, plays one challenge that adapts to their level, then answers questions about what they learned. Three days a week can be longer sessions. A progress page charts levels and gives a weekly summary to copy and send. Yellow and deep teal with an illustrated picture for each topic. Also called a brain training game, daily quiz or memory practice.">
+<meta name="app-version" content="2">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:'Atkinson Hyperlegible';font-weight:400;src:url(atkinson-hyperlegible-latin-400-normal.woff2) format('woff2');}
+@font-face{font-family:'Atkinson Hyperlegible';font-weight:400;src:url(atkinson-hyperlegible-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02FF,U+1E00-1EFF;}
+@font-face{font-family:'Atkinson Hyperlegible';font-weight:700;src:url(atkinson-hyperlegible-latin-700-normal.woff2) format('woff2');}
+@font-face{font-family:'Atkinson Hyperlegible';font-weight:700;src:url(atkinson-hyperlegible-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02FF,U+1E00-1EFF;}
+
+:root{color-scheme:light;--bg:#ffcb3d;--ink:#14292c;--card:#fffdf6;--deep:#0d4a52;--ondeep:#ffffff;--line:#14292c;--red:#b92d12;--soft:#ffe59a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0a3238;--ink:#fff6dc;--card:#124a52;--deep:#ffcb3d;--ondeep:#14292c;--line:#8fb8bb;--red:#ff9d82;--soft:#0d3d44}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a3238;--ink:#fff6dc;--card:#124a52;--deep:#ffcb3d;--ondeep:#14292c;--line:#8fb8bb;--red:#ff9d82;--soft:#0d3d44}
+*{box-sizing:border-box;min-width:0}
+html{font-size:20px}html.xl{font-size:25px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+#app{max-width:1000px;margin:auto;padding:16px 16px 56px}
+h1{font-size:clamp(1.7rem,6vw,2.3rem);line-height:1.1;margin:.5em 0 .4em;outline:0;text-wrap:balance}
+h2{font-size:1.3rem;line-height:1.2;margin:2em 0 .6em}
+p{margin:0 0 .9em;max-width:38em}
+button,input,select{font:inherit;color:inherit}
+button{min-height:60px;padding:.55em 1em;border:2px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid var(--red);outline-offset:3px}
+.go{background:var(--deep);color:var(--ondeep);border-color:var(--deep);font-weight:700;font-size:1.2rem;min-height:72px;width:100%;max-width:26rem}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px}.bar button{flex:none}.bar span:last-child{text-align:end}.bar span:first-child{text-align:start}
+.pic{display:block;width:100%;height:auto;border-radius:20px}
+.home{display:grid;gap:0 32px}
+@media(min-width:820px){.home{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}}
+.steps{list-style:none;margin:0 0 1.1em;padding:0}
+.steps li{display:flex;gap:14px;align-items:center;padding:.55em 0;border-bottom:2px solid var(--line)}
+.steps b{display:block}.mark{flex:none;width:36px;height:36px;border:3px solid var(--line);border-radius:50%}
+.steps .done .mark{background:var(--deep);border-color:var(--deep)}.mark svg{display:block;width:100%;stroke:var(--ondeep);fill:none;stroke-width:4}
+.week{display:flex;gap:6px;margin:0 0 .6em;max-width:26rem}.week span{flex:1;text-align:center;padding:.35em 0;border-radius:10px;background:var(--soft)}.week .on{background:var(--deep);color:var(--ondeep);font-weight:700}
+.list{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr))}
+.list button{text-align:left}.list small,.steps small{display:block;font-size:.88rem;line-height:1.35}
+.sheet{background:var(--card);border-radius:20px;padding:clamp(18px,4vw,36px);margin-top:14px}
+.sheet h1{margin-top:0}
+.read p{font-size:1.12rem;line-height:1.6}
+.words{margin:0 0 1em;padding:0;list-style:none}.words li{padding:.5em 0;border-bottom:2px solid var(--soft)}.words b{font-size:1.4rem}.words i{font-style:normal;color:var(--red)}
+.opts{display:grid;gap:12px;margin:1em 0;max-width:30rem}.opts button{text-align:left;font-size:1.1rem}
+.right{background:var(--deep)!important;color:var(--ondeep)!important;font-weight:700}.wrong{border:4px dashed var(--red)!important}
+.say{font-size:1.2rem;font-weight:700;margin:.8em 0;min-height:1.6em}
+.big{font-size:clamp(1.8rem,8vw,2.8rem);line-height:1.2;font-weight:700;margin:.3em 0}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:20rem}.pad button{font-size:1.5rem;font-weight:700;padding:0}
+.entry{font-size:2rem;font-weight:700;border-bottom:4px solid var(--line);max-width:20rem;min-height:1.6em;margin-bottom:14px}
+.grid{display:grid;gap:10px;max-width:420px;margin:0 0 1em}.grid button{aspect-ratio:1;padding:0;background:var(--soft)}.grid .lit{background:var(--red);border-color:var(--red)}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 1em}.tiles button{width:60px;padding:0;font-size:1.6rem;font-weight:700}.tiles button:disabled{opacity:.25}
+.slots{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 1.2em}.slots span{width:clamp(28px,8vw,50px);height:60px;border-bottom:4px solid var(--line);text-align:center;font-size:1.7rem;font-weight:700}
+.field{position:relative;width:min(100%,460px);aspect-ratio:1;border-radius:50%;background:#0d3d44;margin:0 0 1em}
+.field>*{position:absolute;transform:translate(-50%,-50%);width:17%;height:17%}
+.field button{min-height:0;padding:0;border-radius:50%;background:#ffcb3d;border-color:#fff}.field .right{background:#fff!important;outline:6px solid #ff8a68}
+.two{display:flex;gap:12px;flex-wrap:wrap}.two button{flex:1;min-width:8rem;font-size:1.15rem;font-weight:700}.two svg{width:44px;height:44px;display:block;margin:auto}
+label{display:block;font-weight:700;margin:1.2em 0 .3em}input,select{width:100%;max-width:26rem;min-height:60px;padding:.4em .7em;border:2px solid var(--line);border-radius:14px;background:var(--card)}
+.note{font-size:.9rem}
+.hist{display:flex;align-items:flex-end;gap:4px;height:72px;border-bottom:3px solid var(--line);margin:.4em 0 1.4em;max-width:26rem}.hist i{flex:0 1 26px;background:var(--deep);border-radius:5px 5px 0 0}
+.sheet h2{margin:1.2em 0 .1em}.sheet h2+p{margin:0}
+textarea{font:inherit;color:inherit;width:100%;max-width:26rem;min-height:15em;padding:.6em .7em;border:2px solid var(--line);border-radius:14px;background:var(--soft);display:block;margin:.6em 0 1em}textarea:focus-visible{outline:4px solid var(--red);outline-offset:3px}
+</style></head><body><main id="app"></main>
+<script>
+{
+if(![].at)Array.prototype.at=function(i){return this[i<0?this.length+i:i]};
+const $=(s,r=document)=>r.querySelector(s),app=$('#app'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rnd=n=>Math.floor(Math.random()*n),R=(a,b)=>a+rnd(b-a+1),pick=a=>a[rnd(a.length)];
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const day=(n=0)=>{const d=new Date();d.setHours(12);d.setDate(d.getDate()+n);return d};
+const key=(n=0)=>{const d=day(n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+
+/* ---------- Lessons. To add one: id, title, paragraphs, optional words, two questions (right answer first). ---------- */
+const COURSES={
+sky:{name:'The night sky',lessons:[
+{id:'sky1',t:'The wandering stars',p:['Long ago, people noticed that a few “stars” slowly changed place from night to night, while the rest kept their patterns. The Greeks called them wanderers. That is where our word “planet” comes from.','Five planets can be seen without a telescope: Mercury, Venus, Mars, Jupiter and Saturn.','To tell them apart from stars, look for twinkling. Stars twinkle. Planets usually shine with a steady light.'],q:[['What did the word “planet” first mean?','Wanderer','Bright one','Round stone','Night lamp'],['How does a planet usually look different from a star?','Its light is steady','It twinkles more','It is always red','It flashes on and off']]},
+{id:'sky2',t:'Venus, the upside-down clock',p:['After the Moon, Venus is the brightest thing in the night sky. You will see it near sunset or sunrise, never in the middle of the night.','Venus turns so slowly that one full spin takes 243 Earth days. Yet it travels around the Sun in only 225. One spin lasts longer than its year.','It is also the hottest planet, at about 465°C. Its thick air traps the Sun’s heat like a blanket.'],q:[['What is strange about time on Venus?','One spin is longer than its year','It has no night at all','Its year lasts one day','It spins faster than Earth'],['Why is Venus so hot?','Its thick air traps heat','It is closest to the Sun','It is covered in fire','It is the largest planet']]},
+{id:'sky3',t:'The hidden side of the Moon',p:['The Moon always keeps the same face towards us. It turns once in exactly the time it takes to go around the Earth.','Nobody had seen the far side until 1959, when a Soviet spacecraft called Luna 3 photographed it.','From one new moon to the next takes about 29 and a half days. Many calendars are built on that rhythm.'],q:[['How long is it from one new moon to the next?','About 29 and a half days','About 7 days','About 14 days','About 45 days'],['When was the far side of the Moon first photographed?','1959','1899','1929','1999']]},
+{id:'sky4',t:'Jupiter, the giant',p:['Jupiter is the largest planet. It has more than twice the mass of all the other planets put together.','Its Great Red Spot is a storm wider than the Earth. People have been watching it for well over a century.','In 1610, Galileo pointed a small telescope at Jupiter and found four moons circling it. It was proof that not everything goes around the Earth.'],q:[['What is Jupiter’s Great Red Spot?','A giant storm','A volcano','A deep sea','A crater'],['What did Galileo find around Jupiter in 1610?','Four moons','Bright rings','Another planet','A comet']]},
+{id:'sky5',t:'Finding Orion',p:['Look for three bright stars in a short, straight row. That is Orion’s Belt, and it can be seen from almost everywhere on Earth.','On one side of the belt is Betelgeuse, a reddish star. On the other is Rigel, which is blue-white. Red stars are cooler. Blue ones are hotter.','Follow the line of the belt and you reach Sirius, the brightest star in the night sky.'],q:[['Which is hotter?','A blue star','A red star','They are the same','Neither gives off heat'],['Following Orion’s Belt leads to which bright star?','Sirius','The North Star','The Sun','Venus']]},
+{id:'sky6',t:'Looking into the past',p:['Light is fast, but it still takes time to travel. Sunlight reaches us in about 8 minutes, so we see the Sun as it was 8 minutes ago.','Light from the Moon takes just over one second.','On a very dark night you may spot a faint smudge, the Andromeda galaxy. Its light set out about two and a half million years ago.'],q:[['How long does sunlight take to reach us?','About 8 minutes','About 1 second','About 8 hours','About 1 year'],['What is Andromeda?','A galaxy','A planet','A moon','A comet']]},
+{id:'sky7',t:'Saturn and its rings',p:['Saturn’s rings look solid, but they are made of countless pieces, from tiny grains to lumps as big as a house. Most of it is ice.','The main rings are about 280,000 kilometres across, yet in most places only about 10 metres thick.','Saturn itself is mostly gas. It is so light for its size that, on average, it is less dense than water.'],q:[['What are Saturn’s rings mostly made of?','Ice','Iron','Fire','Dust from Earth'],['How thick are the main rings in most places?','About 10 metres','About 1,000 kilometres','About 1 centimetre','About 280,000 kilometres']]}]},
+es:{name:'First words in Spanish',lessons:[
+{id:'es1',t:'Greetings through the day',p:['Spanish greetings change with the time of day. Say each one aloud twice.'],w:[['Buenos días','BWEH-nos DEE-as','Good morning'],['Buenas tardes','BWEH-nas TAR-des','Good afternoon'],['Buenas noches','BWEH-nas NO-ches','Good evening, good night']],q:[['How do you say “Good morning”?','Buenos días','Buenas noches','Buenas tardes','Por favor'],['When would you say “Buenas noches”?','In the evening','At breakfast','At noon','At sunrise']]},
+{id:'es2',t:'Kind words',p:['Three phrases that work anywhere. Say each one aloud twice.'],w:[['Por favor','por fa-VOR','Please'],['Gracias','GRA-see-as','Thank you'],['De nada','deh NA-da','You’re welcome']],q:[['Someone says “Gracias”. What do you answer?','De nada','Por favor','Buenos días','Adiós'],['What does “Por favor” mean?','Please','Thank you','Goodbye','Sorry']]},
+{id:'es3',t:'Counting to five',p:['Count on your fingers as you say these. Then try counting backwards.'],w:[['uno, dos','OO-no, dos','one, two'],['tres, cuatro','tres, KWA-tro','three, four'],['cinco','SEEN-ko','five']],q:[['What is “cuatro”?','Four','Two','Three','Five'],['What comes after “dos”?','Tres','Uno','Cinco','Cuatro']]},
+{id:'es4',t:'At the café',p:['“Quisiera” is a polite way to ask for something. Imagine a waiter in front of you and order.'],w:[['Quisiera un café','kee-see-EH-ra oon ka-FEH','I would like a coffee'],['Agua','AH-gwa','Water'],['La cuenta, por favor','la KWEN-ta, por fa-VOR','The bill, please']],q:[['What are you asking for with “La cuenta, por favor”?','The bill','The menu','A table','A spoon'],['How do you say “I would like…”?','Quisiera','Gracias','Cuenta','Agua']]},
+{id:'es5',t:'The family',p:['Many Spanish words end in -o for a man and -a for a woman. Learn one and you get the other free.'],w:[['hermano, hermana','air-MA-no, air-MA-na','brother, sister'],['abuelo, abuela','a-BWEH-lo, a-BWEH-la','grandfather, grandmother'],['hijo, hija','EE-ho, EE-ha','son, daughter']],q:[['If “abuelo” is grandfather, what is grandmother?','Abuela','Hermana','Hija','Abuelos'],['What does “hermano” mean?','Brother','Father','Son','Uncle']]},
+{id:'es6',t:'Four colours',p:['Look around the room and name something in each colour.'],w:[['rojo','RO-ho','red'],['azul','a-SOOL','blue'],['verde','VEHR-deh','green'],['amarillo','a-ma-REE-yo','yellow']],q:[['What colour is “amarillo”?','Yellow','Green','Red','Blue'],['Which word means “green”?','Verde','Azul','Rojo','Amarillo']]},
+{id:'es7',t:'A real conversation',p:['Put it together. Play both people in this short chat, aloud.'],w:[['¿Cómo está usted?','KO-mo es-TA oos-TED','How are you?'],['Muy bien, gracias','mwee bee-EN, GRA-see-as','Very well, thank you'],['¿Y usted?','ee oos-TED','And you?']],q:[['What does “¿Cómo está usted?” ask?','How are you?','What is your name?','Where are you?','What time is it?'],['How do you say “Very well”?','Muy bien','De nada','Y usted','Por favor']]}]},
+things:{name:'Stories behind everyday things',lessons:[
+{id:'th1',t:'How coffee got its name',p:['A legend says an Ethiopian goatherd named Kaldi noticed his goats dancing after they ate some red berries.','The earliest solid records of the drink come from Yemen, in the 1400s. Sufi worshippers drank it to stay awake for night prayers.','The Arabic word “qahwa” became “kahve” in Turkish, “koffie” in Dutch, and then “coffee” in English.'],q:[['Which language did “coffee” start its journey from?','Arabic','Latin','Greek','Spanish'],['In the legend, who discovered coffee’s effect first?','Goats','A king','A sailor','Bees']]},
+{id:'th2',t:'The invention of nothing',p:['The Romans had no symbol for zero. Doing sums with Roman numerals was hard work.','In the year 628, the Indian mathematician Brahmagupta wrote down rules for using zero as a number.','The idea spread through the Arab world, where zero was called “sifr”, meaning empty. Both “zero” and “cipher” come from that word.'],q:[['What did the Arabic word “sifr” mean?','Empty','Circle','Number','Secret'],['Where did Brahmagupta live?','India','Rome','Greece','Egypt']]},
+{id:'th3',t:'The walk that made Velcro',p:['In 1941 a Swiss engineer, George de Mestral, came home from a walk with burrs stuck to his clothes and his dog.','He looked at one under a microscope and saw tiny hooks catching on the loops of the cloth. It took him years to copy the trick.','The name joins two French words: “velours”, velvet, and “crochet”, hook.'],q:[['What gave George de Mestral the idea for Velcro?','Burrs from a walk','A spider’s web','A fishing net','A bird’s nest'],['The name Velcro joins velvet and which other word?','Hook','Button','Rope','Glue']]},
+{id:'th4',t:'Paper’s long journey',p:['Chinese records credit a court official, Cai Lun, with improving paper in the year 105. He used bark, rags and old fishing nets.','The craft travelled slowly west, through Central Asia and the Middle East, and took about a thousand years to reach Europe.','Our word “paper” comes from papyrus, the reed the Egyptians wrote on, although papyrus is made quite differently.'],q:[['Where was paper first made?','China','Egypt','Italy','France'],['The word “paper” comes from what?','Papyrus','Parchment','A Chinese city','Cai Lun']]},
+{id:'th5',t:'There is no lead in a pencil',p:['In the 1500s, people in northern England found a soft black material that was perfect for marking sheep.','They thought it was a kind of lead, so we still say “pencil lead”. It is really graphite, a form of carbon.','Graphite’s name comes from the Greek word for “to write”. Diamonds are also made of carbon.'],q:[['What is really inside a pencil?','Graphite','Lead','Coal dust','Iron'],['Which jewel is made of the same element as graphite?','Diamond','Ruby','Pearl','Emerald']]},
+{id:'th6',t:'The melted chocolate bar',p:['In 1945 an American engineer, Percy Spencer, was working near radar equipment when he noticed the chocolate in his pocket had melted.','He was curious, so he tried popcorn kernels next. They popped.','The first microwave ovens went on sale soon after. They were nearly as tall as a person and weighed over 300 kilograms.'],q:[['What melted in Percy Spencer’s pocket?','Chocolate','Butter','A candle','Ice cream'],['What was he working near at the time?','Radar equipment','A bakery oven','A steam train','A telephone']]},
+{id:'th7',t:'Why clocks turn that way',p:['Before clocks there were sundials. North of the tropics, a sundial’s shadow moves around in the direction we now call clockwise.','The first mechanical clocks were made in the northern half of the world, and they are thought to have copied that movement.','Sixty minutes in an hour goes back even further, to the Babylonians, who counted in sixties.'],q:[['What did early clock hands probably copy?','The shadow on a sundial','The turning of a mill','The Moon’s path','The tides'],['Who counted in sixties?','The Babylonians','The Romans','The Vikings','The Chinese']]}]},
+quran:{name:'Stories and facts from the Quran',lessons:[
+{id:'qu1',t:'The opening chapter',p:['The Quran begins with a short chapter called Al-Fatihah, which means “The Opening”. It has seven verses.','It praises God and asks for guidance along the straight path.','Muslims recite it in each of the daily prayers, which makes it one of the most often repeated passages in the world.'],q:[['What does “Al-Fatihah” mean?','The Opening','The Light','The Journey','The Morning'],['How many verses does Al-Fatihah have?','Seven','Three','Twelve','Twenty']]},
+{id:'qu2',t:'The longest and the shortest',p:['The Quran has 114 chapters, each called a surah.','The longest is the second, Al-Baqarah, “The Cow”, with 286 verses. The shortest is Al-Kawthar, with only three brief verses.','The chapters are not in the order they were revealed. Longer ones tend to come earlier and shorter ones later.'],q:[['How many chapters are in the Quran?','114','99','60','201'],['Which chapter is the longest?','Al-Baqarah, The Cow','Al-Kawthar','Al-Fatihah, The Opening','Yusuf, Joseph']]},
+{id:'qu3',t:'The first word',p:['The first words revealed are widely held to be the start of chapter 96. They open with “Iqra”, which means “Read” or “Recite”.','By tradition this happened in the cave of Hira, on a mountain near Makkah.','The name “Quran” is usually linked to the same Arabic root, to read or recite. The whole book was revealed over about 23 years.'],q:[['What does “Iqra” mean?','Read, or recite','Walk','Listen','Remember'],['Over about how many years was the Quran revealed?','23','3','50','100']]},
+{id:'qu4',t:'The chapter without the usual beginning',p:['Every chapter opens with the words “In the name of God, the Most Gracious, the Most Merciful”, except one. That is the ninth, At-Tawbah.','Yet the phrase still appears 114 times, the same as the number of chapters.','The extra one is inside chapter 27, The Ant. It begins the letter that Sulayman (Solomon) sends to the Queen of Sheba (27:30).'],q:[['Where does the extra “In the name of God” appear?','In a letter from Sulayman','In the last chapter','In the story of the cave','In a dream'],['Which chapter does not open with those words?','The ninth, At-Tawbah','The first, Al-Fatihah','The second, Al-Baqarah','The last, An-Nas']]},
+{id:'qu5',t:'Yusuf and the dreams',p:['Chapter 12 tells the story of Yusuf (Joseph) from beginning to end. It starts with his dream of eleven stars, the sun and the moon bowing to him (12:4).','Years later in Egypt, the king dreams of seven fat cows eaten by seven thin ones. Yusuf explains it: seven good years, then seven hard ones.','He advises storing grain in the good years, and he is put in charge of the storehouses.'],q:[['In Yusuf’s dream, how many stars did he see?','Eleven','Seven','Five','Forty'],['What did the seven thin cows stand for?','Seven hard years','Seven brothers','Seven cities','Seven rivers']]},
+{id:'qu6',t:'The bee, the ant and the spider',p:['Several chapters are named after animals. Three are named after very small ones: The Bee, The Ant and The Spider.','In The Ant, an ant warns the others to go into their homes so that Sulayman’s army does not crush them by accident. He smiles at her words (27:18-19).','In The Spider, a spider’s house is used as a picture of something weak to rely on (29:41).'],q:[['What did the ant tell the other ants to do?','Go into their homes','Gather food','Cross the river','Follow the army'],['What is a spider’s house a picture of?','Something weak to rely on','Great beauty','Hard work','Wealth']]},
+{id:'qu7',t:'Maryam',p:['Maryam (Mary) is the only woman the Quran mentions by name. Chapter 19 is named after her.','It tells how she withdrew to a distant place before the birth of her son, Isa (Jesus).','There, beside a palm tree, she is told to shake the trunk so that fresh ripe dates will fall for her, and to eat, drink and be comforted (19:25-26).'],q:[['What fell from the tree for Maryam?','Fresh dates','Olives','Figs','Grapes'],['What is special about Maryam’s name in the Quran?','She is the only woman named','It appears only once','It is the first word','It is the longest name']]},
+{id:'qu8',t:'The sleepers in the cave',p:['Chapter 18, The Cave, tells of young people who took shelter in a cave to keep their faith. Their dog lay stretched out at the entrance.','They slept, and woke thinking that only a day or part of a day had gone by. One went to town with a silver coin to buy food.','The chapter gives their stay as three hundred years and nine more (18:25).'],q:[['Who lay at the entrance of the cave?','Their dog','A shepherd','A camel','A lion'],['How long did they think they had slept?','A day or less','A week','A year','Ten years']]},
+{id:'qu9',t:'Better than a thousand months',p:['Ramadan is the only month the Quran mentions by name. It says that the Quran was sent down in that month (2:185).','A short chapter, number 97, describes one special night, Laylat al-Qadr, often translated as the Night of Power.','That night is said to be better than a thousand months. A thousand months is a little over 83 years.'],q:[['Which month does the Quran mention by name?','Ramadan','Muharram','Rajab','Shawwal'],['Laylat al-Qadr is described as better than what?','A thousand months','A hundred days','Forty years','Seven nights']]},
+{id:'qu10',t:'Thirty parts, one month',p:['To make regular reading easier, the Quran is also divided into thirty parts of roughly equal length. Each is called a juz.','Reading one part a day completes the whole book in a month, which many people do in Ramadan.','Someone who has memorised the entire Quran is called a hafiz. That is more than 6,000 verses.'],q:[['How many equal parts, or juz, is the Quran divided into?','Thirty','Twelve','Seven','Fifty'],['What is a hafiz?','Someone who knows the Quran by heart','A type of prayer mat','A chapter of the Quran','A reading stand']]},
+{id:'qu11',t:'Luqman’s advice to his son',p:['Chapter 31 is named after Luqman, a man who was given wisdom. In it he gives advice to his son.','He tells him to be patient with whatever befalls him, not to turn away from people in pride, and not to walk about arrogantly.','He also tells him to lower his voice, adding that the harshest of sounds is the braying of donkeys (31:19).'],q:[['Who was Luqman giving advice to?','His son','A king','His brother','A traveller'],['Which animal’s voice did Luqman mention?','The donkey','The crow','The wolf','The camel']]},
+{id:'qu12',t:'A question asked thirty-one times',p:['Chapter 55, Ar-Rahman, means “The Most Merciful”. It has 78 verses.','One line returns again and again, like a refrain. It asks which of your Lord’s blessings you would deny. It comes 31 times.','Between the refrains the chapter describes the sun and moon, fruit and palm trees, and two seas that meet.'],q:[['How many times is the question repeated in Ar-Rahman?','31','7','12','99'],['What does “Ar-Rahman” mean?','The Most Merciful','The Two Seas','The Morning Star','The Garden']]},
+{id:'qu13',t:'Yunus and the great fish',p:['Yunus (Jonah) boarded a laden ship. Lots were drawn, he lost, and a great fish swallowed him (37:140-142).','He called out to God from the darkness, and his prayer was answered (21:87-88).','He was cast onto an open shore, unwell, and a leafy gourd plant was made to grow over him (37:145-146).'],q:[['What grew over Yunus on the shore?','A gourd plant','A palm tree','A vine of grapes','An olive tree'],['How was Yunus chosen on the ship?','By drawing lots','He was the youngest','He volunteered','By the captain’s order']]},
+{id:'qu14',t:'The baby in the river',p:['Musa (Moses) is mentioned by name more often than any other person in the Quran.','Chapter 28 tells how his mother was inspired to place him in the river to save him. Pharaoh’s household picked him up.','His sister watched from a distance. The baby refused every nurse, so she suggested one, and he was returned to his own mother (28:11-13).'],q:[['Who is named most often in the Quran?','Musa','Yusuf','Nuh','Yunus'],['Who watched the baby Musa from a distance?','His sister','His uncle','A fisherman','A guard']]}]}};
+const WORDS=[[['MILK','A white drink'],['FISH','It swims'],['BOOK','You read it'],['KING','He wears a crown'],['TREE','It has leaves and a trunk'],['FROG','It croaks by the pond'],['DUCK','A bird that quacks'],['GIFT','Something you wrap'],['JUMP','Leap into the air']],
+[['HONEY','Made by bees'],['CLOCK','It tells the time'],['RIVER','It flows to the sea'],['PIANO','It has black and white keys'],['CHAIR','You sit on it'],['MUSIC','You listen to it'],['JUICE','Squeezed from fruit'],['MONEY','You keep it in a wallet'],['QUEEN','A royal lady'],['KNIFE','It cuts bread']],
+[['BRIDGE','It crosses a river'],['WINDOW','You look out through it'],['ORANGE','A fruit and a colour'],['CAMERA','It takes pictures'],['PENCIL','You write with it'],['ISLAND','Land with water all around'],['DOCTOR','You see one when you are ill'],['WINTER','The cold season'],['VIOLIN','Played with a bow'],['KETTLE','It boils water']],
+[['LIBRARY','A place to borrow books'],['CHICKEN','It lays eggs'],['RAINBOW','Seven colours in the sky'],['BLANKET','It keeps you warm in bed'],['PYRAMID','An ancient Egyptian tomb'],['CAPTAIN','In charge of a ship'],['HOLIDAY','Time off work'],['PUMPKIN','A large orange vegetable'],['JOURNEY','A long trip']],
+[['ELEPHANT','It has a trunk'],['MOUNTAIN','Climbers go up it'],['UMBRELLA','It keeps the rain off'],['HOSPITAL','Nurses work here'],['SANDWICH','Filling between two slices'],['BIRTHDAY','It comes once a year, with cake'],['DAUGHTER','A female child'],['TREASURE','Pirates bury it'],['COMPUTER','It has a keyboard and a screen']],
+[['BUTTERFLY','It was once a caterpillar'],['CHOCOLATE','A sweet made from cocoa'],['TELEPHONE','It rings'],['PINEAPPLE','A spiky tropical fruit'],['CROCODILE','A river reptile with many teeth'],['VEGETABLE','A carrot is one'],['TELESCOPE','It brings the stars closer'],['LIGHTNING','It comes before thunder'],['ADVENTURE','An exciting experience']]];
+const ALL=Object.values(COURSES).flatMap(c=>c.lessons),byId=Object.fromEntries(ALL.map(l=>[l.id,l]));
+const courseOf=id=>Object.keys(COURSES).find(k=>COURSES[k].lessons.some(l=>l.id===id));
+
+/* ---------- Saved progress (this device only) ---------- */
+let S={name:'',course:'mix',size:'l',plan:'mwf',eye:'on',seen:[],days:{},cards:{},lv:{},log:[]},canSave=true;
+try{S={...S,...JSON.parse(localStorage.getItem('daily-learning')||'{}')}}catch(e){canSave=false}
+if(!S.v){if(S.lv.numbers)S.lv.numbers=Math.max(1,S.lv.numbers-2);if(S.lv.pattern)S.lv.pattern=Math.max(1,S.lv.pattern-1);S.v=2}
+const save=()=>{try{localStorage.setItem('daily-learning',JSON.stringify(S))}catch(e){canSave=false}};
+const log=(g,ok,n,from,to)=>{S.log.push({d:key(),g,ok,n,from,to});S.log=S.log.slice(-1500)};
+const today=()=>S.days[key()]||(S.days[key()]={});
+const size=()=>document.documentElement.classList.toggle('xl',S.size==='xl');
+const nextLesson=()=>{
+  const t=today();if(t.lesson&&byId[t.lesson])return byId[t.lesson];
+  const ks=Object.keys(COURSES),at=COURSES[S.course]?ks.indexOf(S.course):S.seen.length%ks.length,order=[...ks.slice(at),...ks.slice(0,at)];
+  for(const k of order){const l=COURSES[k].lessons.find(l=>!S.seen.includes(l.id));if(l)return l}
+  return ALL[Object.keys(S.days).length%ALL.length]};
+
+/* ---------- Pictures ---------- */
+const PIC={
+sky:`<svg class="pic" viewBox="0 0 600 380" role="img" aria-label="Saturn and stars above dark hills"><defs><linearGradient id="n" x2="0" y2="1"><stop stop-color="#0b2147"/><stop offset="1" stop-color="#2c6a8c"/></linearGradient><linearGradient id="s" x2="1" y2="1"><stop stop-color="#ffe6a3"/><stop offset="1" stop-color="#e58a3a"/></linearGradient><clipPath id="u"><path d="M0 0h600v176H0z"/></clipPath></defs><path fill="url(#n)" d="M0 0h600v380H0z"/>${[[60,60,4],[130,130,3],[90,210,3],[210,50,3],[540,60,4],[480,250,3],[560,190,3],[40,140,2],[250,240,3],[180,190,2],[430,40,3]].map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="${a[2]}" fill="#fff8d8"/>`).join('')}<g transform="rotate(-16 350 160)"><ellipse cx="350" cy="170" rx="168" ry="38" fill="none" stroke="#f4cf8a" stroke-width="16"/><circle cx="350" cy="165" r="86" fill="url(#s)"/><path d="M268 140q82 26 164 0M266 185q84 28 168 0" fill="none" stroke="#c96f2b" stroke-width="7" opacity=".55"/><path d="M182 170a168 38 0 0 0 336 0" fill="none" stroke="#ffe3ab" stroke-width="16"/></g><path fill="#174a5c" d="M0 310q120-70 250-20t350-30v120H0z"/><path fill="#0a2c35" d="M0 350q170-60 330-15t270-20v65H0z"/></svg>`,
+es:`<svg class="pic" viewBox="0 0 600 380" role="img" aria-label="A white house with blue shutters and an orange tree"><defs><linearGradient id="d" x2="0" y2="1"><stop stop-color="#3fa9d8"/><stop offset="1" stop-color="#bfe6ee"/></linearGradient></defs><path fill="url(#d)" d="M0 0h600v380H0z"/><circle cx="90" cy="80" r="42" fill="#ffd84d"/><path fill="#fffaf0" d="M200 90h320v260H200z"/><path fill="#d9d2c4" d="M470 90h50v260h-50z"/><path fill="#c9502c" d="M180 92l30-44h300l30 44z"/><path fill="#9a3517" d="M180 92h360v12H180z"/><path fill="#15486e" d="M240 135h26v80h-26zM324 135h26v80h-26z"/><path fill="#0d2c43" d="M266 135h58v80h-58z"/><path fill="#c9502c" d="M232 215h126v14H232z"/><path fill="#15486e" d="M390 350V220a35 35 0 0 1 70 0v130z"/><circle cx="446" cy="280" r="5" fill="#ffd84d"/><path fill="#7a4a26" d="M112 350l8-120h16l8 120z"/><circle cx="126" cy="200" r="74" fill="#2f7d3b"/><path d="M66 243a74 74 0 0 0 134-43 74 74 0 0 1-134 43z" fill="#1f5c2a"/>${[[96,170],[140,150],[160,200],[110,220],[80,200],[146,240]].map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="12" fill="#ff8a1f"/>`).join('')}<path fill="#e6b868" d="M0 345h600v35H0z"/></svg>`,
+things:`<svg class="pic" viewBox="0 0 600 380" role="img" aria-label="A cup of coffee, a pencil and a clock on a table"><path fill="#e8593a" d="M0 0h600v270H0z"/><path fill="#7a3a1e" d="M0 270h600v110H0z"/><path fill="#93492a" d="M0 270h600v16H0z"/><circle cx="455" cy="125" r="88" fill="#0d4a52"/><circle cx="455" cy="125" r="72" fill="#fff8e6"/>${[...Array(12)].map((_,i)=>`<path d="M455 61v12" stroke="#0d4a52" stroke-width="6" transform="rotate(${i*30} 455 125)"/>`).join('')}<path d="M455 125V82M455 125l32 20" stroke="#0d4a52" stroke-width="9" stroke-linecap="round"/><path d="M190 60q-20 26 0 50t0 50M240 60q-20 26 0 50t0 50" fill="none" stroke="#ffd9c9" stroke-width="9" stroke-linecap="round" opacity=".8"/><ellipse cx="215" cy="322" rx="150" ry="20" fill="#5a2812"/><ellipse cx="215" cy="312" rx="145" ry="20" fill="#fff8e6"/><path d="M308 205h22a36 36 0 0 1 0 72h-34" fill="none" stroke="#fff8e6" stroke-width="18"/><path fill="#fff8e6" d="M115 180h200q0 125-60 130h-80q-60-5-60-130z"/><path fill="#e3d6b8" d="M275 180h40q0 125-60 130h-30q50-30 50-130z"/><ellipse cx="215" cy="180" rx="100" ry="20" fill="#e3d6b8"/><ellipse cx="215" cy="182" rx="88" ry="15" fill="#3b1c0e"/><path fill="#ffcb3d" d="M400 318l150-18 3 22-150 18z"/><path fill="#f1d3a6" d="M400 318l3 22-34-6z"/><path fill="#222" d="M380 328l1 8-12-2z"/><path fill="#ee9aa0" d="M550 300l18-2 3 22-18 2z"/></svg>`};
+PIC.quran=`<svg class="pic" viewBox="0 0 600 380" role="img" aria-label="An open book on a wooden stand under an arch, with a hanging lantern"><defs><linearGradient id="q" x2="0" y2="1"><stop stop-color="#12355b"/><stop offset="1" stop-color="#e79a5b"/></linearGradient></defs><path fill="#0f5c56" d="M0 0h600v380H0z"/><path fill="#0b4743" d="M0 300h600v80H0z"/><path fill="#f3dfae" d="M150 320V190Q150 80 300 24q150 56 150 166v130z"/><path fill="url(#q)" d="M170 320V194Q170 98 300 48q130 50 130 146v126z"/><path d="M372 128a34 34 0 1 0 14 48 28 28 0 1 1-14-48z" fill="#fff3cf"/><circle cx="222" cy="170" r="3" fill="#fff3cf"/><circle cx="300" cy="100" r="3" fill="#fff3cf"/><circle cx="262" cy="130" r="2" fill="#fff3cf"/><path d="M80 0v84" stroke="#f3dfae" stroke-width="4"/><path fill="#d9a13b" d="M80 78l28 24H52z"/><path fill="#ffd977" d="M54 102h52l-8 62H62z"/><path d="M80 102v62M54 102h52M62 164h36" stroke="#a87420" stroke-width="5"/><path fill="#d9a13b" d="M66 166h28l-14 18z"/><ellipse cx="300" cy="352" rx="170" ry="14" fill="#073330"/><path fill="#7a4526" d="M205 350l150-84 16 14-136 74zM395 350l-150-84-16 14 136 74z"/><path fill="#96582f" d="M395 350l-95-53-13 9 78 48z"/><path fill="#0b3f6b" d="M170 236l130 40 130-40v18l-130 40-130-40z"/><path fill="#fffaf0" d="M178 226q70-14 122 34v18Q240 236 178 246z"/><path fill="#efe3c6" d="M422 226q-70-14-122 34v18q60-42 122-32z"/><path d="M198 232q52-2 88 28M402 232q-52-2-88 28" fill="none" stroke="#b99a55" stroke-width="3"/></svg>`;
+const SUN='<svg viewBox="0 0 60 60"><path d="M30 2v56M2 30h56M10 10l40 40M50 10L10 50" stroke="#ffb400" stroke-width="6"/><circle cx="30" cy="30" r="16" fill="#ffcb3d" stroke="#8a5b00" stroke-width="2"/></svg>',MOON='<svg viewBox="0 0 60 60"><path d="M40 6a26 26 0 1 0 0 48 22 22 0 0 1 0-48z" fill="#dfeaf0" stroke="#4a6a78" stroke-width="2"/></svg>',STAR='<svg viewBox="0 0 60 60"><path d="M30 3l8 18 19 2-14 13 4 20-17-10-17 10 4-20L3 23l19-2z" fill="#fff"/></svg>',DOT='<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="20" fill="#6fa5aa"/></svg>',TICK='<svg viewBox="0 0 30 30"><path d="M7 16l6 6 11-13"/></svg>';
+
+/* ---------- Screens ---------- */
+let run=0,atHome=true;const PHONE=window.Phone;
+window.phoneIdle=()=>atHome;window.phoneBack=()=>{if(atHome)return false;home();return true};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const show=(html,acts={})=>{run++;atHome=false;app.innerHTML=html;for(const b of app.querySelectorAll('[data-do]'))b.onclick=()=>acts[b.dataset.do]?.(b);const h=$('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}scrollTo(0,0)};
+const top_=t=>`<div class="bar"><button data-do="home">Home</button><span>${t||''}</span></div>`;
+
+const GAMES={eye:['Quick eye','Spot two things in a brief flash'],path:['Follow the path','Repeat a pattern of lit squares'],numbers:['Number work','Sums from everyday life'],words:['Word builder','Put mixed-up letters in order'],pattern:['What comes next?','Find the rule in a row of numbers']};
+const ROT=['eye','path','numbers','eye','words','pattern'];
+/* Full session (all challenges, more rounds) three days a week; one short challenge on other days */
+const PLAN={mwf:[1,3,5],tts:[2,4,6],off:[]},rot=()=>ROT.filter(g=>g!=='eye'||S.eye!=='off'),FULL=()=>[...new Set(rot())];
+const isLong=()=>{const t=today();if(t.long===undefined){t.long=!t.c&&(PLAN[S.plan]||[]).includes(day().getDay());save()}return t.long};
+const todaysGame=()=>{const t=today();if(isLong())return FULL().find(g=>!(t.did||[]).includes(g))||FULL()[0];if(!t.game||(!t.c&&!rot().includes(t.game))){const a=rot();t.game=a[Object.keys(S.days).filter(k=>k!==key()&&S.days[k].c).length%a.length];save()}return t.game};
+
+function home(){
+  size();const t=today(),l=nextLesson(),long=isLong(),g=todaysGame(),nd=(t.did||[]).length,c=courseOf(l.id),all=t.l&&t.c&&t.r,h=new Date().getHours();
+  const hi=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+(S.name?', '+esc(S.name):'');
+  const n=Object.values(S.days).filter(d=>d.l||d.c||d.r).length;
+  const row=(ok,a,b)=>`<li class="${ok?'done':''}"><span class="mark">${ok?TICK:''}</span><span><b>${a}${ok?', done':''}</b><small>${b}</small></span></li>`;
+  show(`<div class="bar"><span>${day().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</span><button data-do="set">Settings</button></div>
+  <h1>${hi}</h1><div class="home"><div>${PIC[c]||PIC.things}</div><div>
+  <ol class="steps">${row(t.l,'Learn',esc(l.t))}${long?row(t.c,'Challenges',t.c?'All finished':nd?`${nd} of ${FULL().length} finished`:`Full session, ${FULL().length} challenges`):row(t.c,'Challenge',GAMES[g][0])}${row(t.r,'Remember','Questions about your lessons')}</ol>
+  ${all?'<p><b>All done for today.</b> Your next lesson opens tomorrow. If you want more, choose a challenge below.</p>':`<button class="go" data-do="go">${t.l||t.c?'Continue':'Start'}</button>${long&&!t.c?`<p class="note" style="margin:1em 0 .5em">Today is a full session, about 30 minutes. You can stop and come back.</p><button data-do="short">Make today shorter</button>`:''}`}</div></div>
+  <h2>${!n?'Your first week':n===1?'1 day of learning so far':n+' days of learning so far'}</h2>
+  <div class="week">${[-6,-5,-4,-3,-2,-1,0].map(i=>{const d=S.days[key(i)],on=d&&(d.l||d.c||d.r);return`<span class="${on?'on':''}" aria-label="${day(i).toLocaleDateString('en-GB',{weekday:'long'})}${on?', done':''}">${day(i).toLocaleDateString('en-GB',{weekday:'short'}).slice(0,2)}</span>`}).join('')}</div>
+  <button data-do="prog">See and share progress</button>
+  <h2>Extra challenges</h2><div class="list">${Object.entries(GAMES).map(([k,v])=>`<button data-do="g_${k}"><b>${v[0]}</b><small>${v[1]}. Level ${S.lv[k]||1}</small></button>`).join('')}</div>
+  ${S.seen.length?`<h2>Read again</h2><div class="list">${S.seen.map(id=>byId[id]?`<button data-do="r_${id}">${esc(byId[id].t)}</button>`:'').join('')}</div>`:''}
+  ${canSave?'':'<p class="note"><br>This browser is not letting the page save, so progress will be lost when it closes.</p>'}`,
+  {go:next,set:settings,prog:progress,short(){t.long=false;if(nd)t.c=1;save();home()},...Object.fromEntries(Object.keys(GAMES).map(k=>['g_'+k,()=>play(k,false)])),...Object.fromEntries(S.seen.map(id=>['r_'+id,()=>lesson(byId[id],true)]))});
+  atHome=true;
+}
+const next=()=>{const t=today();!t.l?lesson(nextLesson()):!t.c?play(todaysGame(),true):!t.r?recall():home()};
+
+function lesson(l,again){
+  show(`${top_(esc(COURSES[courseOf(l.id)].name))}<div class="sheet read"><h1>${esc(l.t)}</h1>${l.p.map(p=>`<p>${esc(p)}</p>`).join('')}
+  ${l.w?`<ul class="words">${l.w.map(w=>`<li><b lang="es">${esc(w[0])}</b><br><i>${esc(w[1])}</i><br>${esc(w[2])}</li>`).join('')}</ul>`:''}
+  ${again?'':'<p><b>Before you go on, look away and say what you remember in your own words.</b></p>'}<button class="go" data-do="ok">${again?'Back to home':'I’m ready, next'}</button></div>`,
+  {home,ok(){if(again)return home();const t=today();t.l=1;t.lesson=l.id;if(!S.seen.includes(l.id))S.seen.push(l.id);l.q.forEach((_,i)=>{const k=l.id+':'+i;S.cards[k]={box:0,...S.cards[k],due:key()}});save();next()}});
+}
+
+/* Questions come back after 1, 3, 7, 16 and 35 days */
+const GAP=[1,3,7,16,35];
+function recall(){
+  const now=today().lesson,due=Object.keys(S.cards).filter(k=>S.cards[k].due<=key()&&byId[k.split(':')[0]]);
+  const old=due.filter(k=>!k.startsWith(now+':')).sort((a,b)=>S.cards[a].due<S.cards[b].due?-1:1).slice(0,4);
+  const q=[...old,...due.filter(k=>k.startsWith(now+':'))];let i=0,good=0;
+  const end=()=>{today().r=1;log('recall',good,q.length);save();show(`${top_()}<div class="sheet"><h1>That’s today finished</h1><p>You remembered ${good} of ${q.length}. ${good<q.length?'The ones you missed will come back tomorrow, which is how they stick.':'These questions will come back in a few days to keep them fresh.'}</p><button class="go" data-do="home">Back to home</button></div>`,{home})};
+  const ask=()=>{
+    if(i>=q.length)return end();
+    const [id,n]=q[i].split(':'),[text,ans,...no]=byId[id].q[n];
+    show(`${top_(`Question ${i+1} of ${q.length}`)}<div class="sheet"><h1>${esc(text)}</h1><p>Think of your answer first.</p><button class="go" data-do="see">Show the choices</button></div>`,{home,see(){
+      choose(text,mix([ans,...no]),ans,`Question ${i+1} of ${q.length}`,ok=>{const c=S.cards[q[i]];if(ok){good++;c.due=key(GAP[Math.min(c.box,4)]);c.box=Math.min(c.box+1,4)}else{c.box=0;c.due=key(1)}save()},()=>{i++;ask()})}});
+  };ask();
+}
+function choose(text,opts,ans,label,done,then,big){
+  show(`${top_(label)}<div class="sheet"><h1>${big?'What comes next?':esc(text)}</h1>${big?`<p class="big">${esc(text)}</p>`:''}<div class="opts">${opts.map((o,i)=>`<button data-do="o${i}">${esc(o)}</button>`).join('')}</div><p class="say" aria-live="polite"></p><div class="nx"></div></div>`,
+  {home,...Object.fromEntries(opts.map((o,i)=>['o'+i,b=>{const ok=o===ans,bs=[...app.querySelectorAll('.opts button')];bs.forEach((x,j)=>{x.onclick=null;if(opts[j]===ans)x.classList.add('right')});if(!ok)b.classList.add('wrong');done(ok);after(ok,'The answer is '+ans+'.',then)}]))});
+}
+function after(ok,msg,then){$('.say').textContent=ok?pick(['Yes, that’s right.','Correct.','Well done.']):msg;$('.nx').innerHTML='<button class="go">Next</button>';const b=$('.nx button');b.onclick=then;b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'})}
+
+/* ---------- Challenges: up after 2 or 3 right in a row, down after a miss ---------- */
+const MAX={eye:11,path:7,numbers:10,words:6,pattern:8},ROUNDS={eye:8,path:5,numbers:8,words:4,pattern:6},LONG={eye:24,path:12,numbers:16,words:8,pattern:10};
+const HOW={eye:'Look at the middle of the circle. A sun or a moon will flash there, and a star will flash near the edge. Tell us which you saw, and where the star was.',path:'Some squares will light up one after another. When they stop, tap the same squares in the same order.',numbers:'Work out each answer in your head and type it. Take all the time you need. Try not to use paper.',words:'Use the clue, then tap the letters in the right order to spell the word.',pattern:'Each row of numbers follows a rule. Find the rule and choose the number that comes next.'};
+function play(g,daily){
+  let i=0,good=0,streak=0,missed=false,used=[];const long=daily&&isLong(),n=(long?LONG:ROUNDS)[g],from=S.lv[g]||1;
+  const lv=()=>S.lv[g]||1,label=()=>`${i+1} of ${n}`;
+  const done=ok=>{if(ok){good++;if(++streak>=(missed?3:2)){streak=0;S.lv[g]=Math.min(MAX[g],lv()+1)}}else{streak=0;missed=true;S.lv[g]=Math.max(1,from-2,lv()-1)}save()};
+  const step=()=>{i++;i<n?PLAY[g](lv(),label(),done,step,used):end()};
+  const end=()=>{log(g,good,n,from,lv());save();const t=today();if(daily){if(long){t.did=[...new Set([...(t.did||[]),g])];if(FULL().every(x=>t.did.includes(x)))t.c=1}else t.c=1;save()}const l=lv(),more=daily&&!t.c;show(`${top_(GAMES[g][0])}<div class="sheet"><h1>${good} of ${n} right</h1><p>${l>from?`You moved up from level ${from} to level ${l}.`:l<from?`Next time starts a little easier, at level ${l}.`:`You are holding steady at level ${l}.`} ${good>=n/2?'It should feel a little hard. That is the useful part.':'This one takes practice, and trying is what counts.'}</p>${more?`<p><b>${t.did.length} of ${FULL().length} challenges finished.</b> Rest your eyes for a minute. If you stop here, your place is kept.</p>`:''}<button class="go" data-do="nx">${more?'Next challenge':daily?'Next: remember':'Back to home'}</button></div>`,{home,nx:()=>daily?next():home()})};
+  show(`${top_(daily?'Today’s challenge':'Extra challenge')}<div class="sheet"><h1>${GAMES[g][0]}</h1><p>${HOW[g]}</p><button class="go" data-do="ok">Begin</button></div>`,{home,ok:()=>PLAY[g](lv(),label(),done,step,used)});
+}
+const FLASH=[1500,1200,900,700,550,420,320,240,180,130,100];
+const at=(i,r=40)=>`left:${50+r*Math.sin(i*Math.PI/4)}%;top:${50-r*Math.cos(i*Math.PI/4)}%`;
+const PLACE=['top','top right','right','bottom right','bottom','bottom left','left','top left'];
+function sum(l){let a,b,c,d;const two=rnd(2);switch(l){
+  case 1:a=R(35,79);b=R(13,34);return two?[`${a} + ${b}`,a+b]:[`${a} − ${b}`,a-b];
+  case 2:if(two){a=R(6,12);b=R(6,12);return[`${a} × ${b}`,a*b]}a=R(11,88);return[`You pay 100 for something that costs ${a}. How much change?`,100-a];
+  case 3:if(two){a=R(6,12);b=R(6,12);return[`${a*b} ÷ ${a}`,b]}a=R(24,59);b=R(17,39);c=R(8,29);return[`${a} + ${b} − ${c}`,a+b-c];
+  case 4:if(two){a=R(13,39);b=R(4,9);return[`${a} × ${b}`,a*b]}a=R(120,480);b=R(35,89);return[`${a} − ${b}`,a-b];
+  case 5:if(two){a=pick([5,10,20,25,75]);b=R(3,15)*20;return[`What is ${a}% of ${b}?`,a*b/100]}a=R(4,8);b=R(12,19);c=R(6,18);return[`${a} tickets at ${b} each, plus a ${c} fee. What is the total?`,a*b+c];
+  case 6:if(two){a=R(15,60);b=R(6,12);c=R(6,12);return[`${a} + ${b} × ${c} (multiply first)`,a+b*c]}a=R(135,480);b=R(125,390);return[`${a} + ${b}`,a+b];
+  case 7:if(two){a=pick([10,15,20,25,30,40]);b=R(2,12)*20;return[`A coat costs ${b}. It is ${a}% off. What do you pay?`,b-a*b/100]}a=R(6,9)*60+R(1,11)*5;b=R(9,30)*5;c=a+b;d=x=>Math.floor(x/60)+':'+String(x%60).padStart(2,'0');return[`A train leaves at ${d(a)} and arrives at ${d(c)}. How many minutes is the trip?`,b];
+  case 8:a=R(4,9);b=R(12,19);c=R(3,8);d=R(11,18);return two?[`${a} × ${b} + ${c} × ${d}`,a*b+c*d]:[`${a} coffees at ${b} each and ${c} cakes at ${d} each. What is the total?`,a*b+c*d];
+  case 9:if(two){a=R(12,25);b=R(11,19);return[`${a} × ${b}`,a*b]}a=[R(18,79),R(18,79),R(18,79),R(18,79)];return[a.join(' + '),a[0]+a[1]+a[2]+a[3]];
+  default:if(two){a=R(23,48);b=R(12,29);return[`${a} × ${b}`,a*b]}a=R(24,68);b=R(11,39);c=R(3,6);return[`Start with ${a}. Double it. Take away ${b}. Multiply by ${c}.`,(2*a-b)*c]}}
+function series(l){let a=R(2,12),d=R(2,4),e,s;const mk=(n,f)=>[...Array(n)].map((_,i)=>f(i)),grow=(n,f)=>{while(s.length<n)s.push(f(s.at(-1),s.length))};
+  if(l===1){d=R(4,9);if(rnd(2))s=mk(5,i=>a+i*d);else{a=R(60,95);s=mk(5,i=>a-i*d)}}
+  else if(l===2){d=rnd(2)?2:3;a=R(2,6);s=mk(5,i=>a*d**i)}
+  else if(l===3)s=mk(6,i=>a+d*i*(i+1)/2);
+  else if(l===4){d=R(6,13);e=R(2,5);s=mk(7,i=>a+Math.ceil(i/2)*d-Math.floor(i/2)*e)}
+  else if(l===5){const b=R(40,70);e=R(3,7);s=mk(7,i=>i%2?b-(i-1)/2*e:a+i/2*d)}
+  else if(l===6){s=[R(2,7),R(3,9)];grow(7,()=>s.at(-1)+s.at(-2))}
+  else if(l===7){s=[R(2,5)];d=R(1,3);grow(6,x=>x*2+d)}
+  else{s=[R(6,9)];d=R(2,5);grow(7,(x,i)=>i%2?x*2:x-d)}
+  const ans=s.pop(),o=new Set([ans]);for(const x of mix([1,-1,2,-2,3,-3,...(ans>30?[10,-10]:[5])]))if(o.size<4&&ans+x>=0)o.add(ans+x);
+  return[s.join(',  ')+',  ?',ans,mix([...o])]}
+const PLAY={
+async eye(l,label,done,then){
+  const mid=rnd(2),pos=rnd(8),more=l>4;
+  show(`${top_(label)}<h1>Look at the middle</h1><div class="field"><span style="left:50%;top:50%">${DOT}</span></div><p class="say" aria-live="polite"></p><div class="nx"></div>`,{home});
+  const me=run,f=$('.field');await wait(1300);if(me!==run)return;
+  f.innerHTML=`<span style="left:50%;top:50%">${mid?SUN:MOON}</span>`+[...Array(8)].map((_,i)=>i===pos?`<span style="${at(i)}">${STAR}</span>`:more?`<span style="${at(i)}">${DOT}</span>`:'').join('');
+  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));await wait(FLASH[l-1]);if(me!==run)return;
+  f.innerHTML=[...Array(8)].map((_,i)=>`<span style="${at(i)}">${DOT}</span>`).join('')+`<span style="left:50%;top:50%">${DOT}</span>`;
+  await wait(350);if(me!==run)return;
+  $('h1').textContent='What was in the middle?';f.innerHTML='';$('.nx').innerHTML=`<div class="two"><button>${SUN}Sun</button><button>${MOON}Moon</button></div>`;
+  [...app.querySelectorAll('.two button')].forEach((b,j)=>b.onclick=()=>{const m=(j===0)===!!mid;$('.nx').innerHTML='';$('h1').textContent='Where was the star? Tap the spot.';
+    f.innerHTML=[...Array(8)].map((_,i)=>`<button aria-label="${PLACE[i]}" style="${at(i)}"></button>`).join('');
+    const bs=[...f.children];bs.forEach((x,i)=>x.onclick=()=>{bs.forEach(y=>y.onclick=null);bs[pos].classList.add('right');bs[pos].innerHTML=STAR.replace('#fff','#b92d12');const ok=m&&i===pos;if(i!==pos)x.classList.add('wrong');done(ok);after(ok,`It was a ${mid?'sun':'moon'}, with the star at the ${PLACE[pos]}.`,then)})});
+},
+async path(l,label,done,then){
+  const w=l<4?3:4,len=l+2,seq=[];while(seq.length<len){const x=rnd(w*w);if(!seq.includes(x))seq.push(x)}
+  show(`${top_(label)}<h1>Watch the squares</h1><div class="grid" style="grid-template-columns:repeat(${w},minmax(0,1fr))">${[...Array(w*w)].map((_,i)=>`<button aria-label="Square ${i+1}"></button>`).join('')}</div><p class="say" aria-live="polite"></p><div class="nx"></div>`,{home});
+  const me=run,b=[...app.querySelectorAll('.grid button')];await wait(900);
+  for(const x of seq){if(me!==run)return;b[x].classList.add('lit');await wait(750);b[x].classList.remove('lit');await wait(250)}
+  if(me!==run)return;$('h1').textContent='Your turn. Tap them in order.';let k=0;
+  const stop=ok=>{b.forEach(x=>x.onclick=null);if(!ok)seq.forEach((x,i)=>{b[x].textContent=i+1;b[x].classList.add('right')});done(ok);after(ok,'Not this time. The numbers show the order.',then)};
+  b.forEach((x,i)=>x.onclick=()=>{if(i!==seq[k]){x.classList.add('wrong');return stop(false)}x.classList.add('lit');setTimeout(()=>x.classList.remove('lit'),250);if(++k===len)stop(true)});
+},
+numbers(l,label,done,then){
+  const[t,ans]=sum(l);let v='';
+  show(`${top_(label)}<div class="sheet"><h1 class="${t.length<20?'big':''}">${t}</h1><div class="entry" aria-live="polite"></div><div class="pad">${[1,2,3,4,5,6,7,8,9,'Clear',0,'OK'].map(k=>`<button data-k="${k}"${isNaN(k)?' style="font-size:1.1rem"':''}>${k}</button>`).join('')}</div><p class="say" aria-live="polite"></p><div class="nx"></div></div>`,{home});
+  const hit=k=>{if(k==='OK'){if(!v)return;document.onkeydown=null;$('.pad').remove();const ok=+v===ans;done(ok);after(ok,`The answer is ${ans}.`,then);return}v=k==='Clear'?'':(v+k).slice(0,4);$('.entry').textContent=v};
+  app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>hit(b.dataset.k));
+  const me=run;document.onkeydown=e=>{if(me!==run){document.onkeydown=null;return}if(/^\d$/.test(e.key))hit(e.key);else if(e.key==='Backspace')hit('Clear');else if(e.key==='Enter'&&v&&!e.target.closest?.('button')){e.preventDefault();hit('OK')}};
+},
+words(l,label,done,then,used){
+  const list=WORDS[l-1].filter(w=>!used.includes(w[0])),[w,clue]=pick(list.length?list:WORDS[l-1]);used.push(w);let m;do m=mix(w).join('');while(m===w);
+  let got=[];
+  show(`${top_(label)}<div class="sheet"><h1>${esc(clue)}</h1><div class="slots">${[...w].map(()=>'<span></span>').join('')}</div><div class="tiles">${[...m].map((c,i)=>`<button data-i="${i}">${c}</button>`).join('')}</div><div class="two" style="max-width:26rem"><button data-do="undo">Undo</button><button data-do="skip">Show me</button></div><p class="say" aria-live="polite"></p><div class="nx"></div></div>`,
+  {home,undo(){got.pop();draw()},skip(){end(false)}});
+  const tl=[...app.querySelectorAll('.tiles button')],sl=[...app.querySelectorAll('.slots span')];
+  const draw=()=>{sl.forEach((s,i)=>s.textContent=got[i]===undefined?'':m[got[i]]);tl.forEach((b,i)=>b.disabled=got.includes(i))};
+  const end=ok=>{$('.tiles').remove();$('.two').remove();[...w].forEach((c,i)=>sl[i].textContent=c);done(ok);after(ok,`The word is ${w}.`,then)};
+  tl.forEach((b,i)=>b.onclick=()=>{if(got.length>=w.length)return;got.push(i);draw();$('.say').textContent='';if(got.length===w.length){if(got.map(j=>m[j]).join('')===w)end(true);else $('.say').textContent='Not quite. Tap Undo and try another order.'}});
+},
+pattern(l,label,done,then){const[t,ans,o]=series(l);choose(t,o,ans,label,done,then,true)}
+};
+
+/* What one person did in the last 7 days, as plain text they can send to family */
+function report(){
+  const wk=S.log.filter(x=>x.d>=key(-6)),days=[-6,-5,-4,-3,-2,-1,0].map(i=>S.days[key(i)]).filter(d=>d&&(d.l||d.c||d.r));
+  const rec=wk.filter(x=>x.g==='recall'),n=rec.reduce((a,x)=>a+x.n,0),ok=rec.reduce((a,x)=>a+x.ok,0);
+  const out=[`Progress${S.name?' for '+S.name:''}, 7 days to ${day().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}`,'',`Days used: ${days.length} of 7`,`Full sessions finished: ${days.filter(d=>d.long&&d.c).length}`,`Lessons read so far: ${S.seen.length} of ${ALL.length}`,`Memory questions: ${n?`${ok} of ${n} right`:'none this week'}`,''];
+  for(const g in GAMES){const nm=GAMES[g][0].replace('?',''),a=wk.filter(x=>x.g===g);if(!a.length){out.push(`${nm}: not played`);continue}
+    const was=a[0].from,now=a.at(-1).to;out.push(`${nm}: level ${now} of ${MAX[g]}${now===was?', no change':`, was ${was}`}`)}
+  return out.join('\n')}
+function progress(){
+  const card=g=>{const a=S.log.filter(x=>x.g===g).slice(-14);return a.length?`<h2>${GAMES[g][0]}</h2><p>Level ${a.at(-1).to} of ${MAX[g]}</p><div class="hist" role="img" aria-label="Level after each of the last ${a.length} sessions: ${a.map(x=>x.to).join(', ')}">${a.map(x=>`<i style="height:${100*x.to/MAX[g]}%"></i>`).join('')}</div>`:''};
+  const games=Object.keys(GAMES).map(card).join('');
+  show(`${top_('Progress')}<div class="sheet"><h1>${S.name?'Progress for '+esc(S.name):'Your progress'}</h1>
+  <p>${PHONE?'To share this week, tap Send and choose who to send it to.':'To share this week, tap Copy, then paste it into a message to your family.'}</p>
+  <textarea id="rep" readonly aria-label="This week’s summary">${esc(report())}</textarea>
+  ${PHONE?'<button class="go" data-do="send">Send to family</button>':'<button class="go" data-do="copy">Copy</button>'}<p class="say" aria-live="polite"></p>
+  ${games?`<h2 style="font-size:1.5rem">Level after each session</h2><p>Oldest on the left. Up to the last 14 sessions.</p>${games}`:'<p>Charts will appear here after the first challenge.</p>'}
+  <p class="note">Ups and downs are normal and can come from tiredness, a cold or a busy day. This is practice, not a medical test.</p></div>`,
+  {home,send(){PHONE.share($('#rep').value)},async copy(){const t=$('#rep'),m=$('.say');try{await navigator.clipboard.writeText(t.value);m.textContent='Copied. Now paste it into a message.'}catch(e){t.focus();t.select();m.textContent='The text is selected. Press and hold it, then choose Copy.'}}});
+}
+function settings(){
+  show(`${top_('Settings')}<div class="sheet"><h1>Settings</h1>
+  <label for="nm">Name</label><input id="nm" autocomplete="off" maxlength="30" value="${esc(S.name)}">
+  <label for="co">Lesson topic</label><select id="co"><option value="mix">A mix of everything</option>${Object.entries(COURSES).map(([k,c])=>`<option value="${k}"${S.course===k?' selected':''}>${esc(c.name)}</option>`).join('')}</select>
+  <label for="sz">Text size</label><select id="sz"><option value="l">Large</option><option value="xl"${S.size==='xl'?' selected':''}>Extra large</option></select>
+  <label for="pl">Full sessions, about 30 minutes</label><select id="pl">${[['mwf','Monday, Wednesday, Friday'],['tts','Tuesday, Thursday, Saturday'],['off','None, keep every day short']].map(o=>`<option value="${o[0]}"${S.plan===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select>
+  <label for="ey">Quick eye challenge</label><select id="ey"><option value="on">Include it</option><option value="off"${S.eye==='off'?' selected':''}>Leave it out</option></select>
+  <label for="df">Set all challenges to</label><select id="df"><option value="">Keep current levels</option><option value="1">Gentle, level 1</option><option value="3">Medium, level 3</option><option value="5">Hard, level 5</option></select>
+  <p class="note"><br>Changes save as you make them. Progress is kept in this browser only.</p>
+  <button class="go" data-do="home">Done</button><p></p><button data-do="wipe">Erase all progress</button></div>`,
+  {home,wipe(b){if(b.dataset.sure){S={v:2,name:S.name,course:S.course,size:S.size,plan:S.plan,eye:S.eye,seen:[],days:{},cards:{},lv:{},log:[]};save();home()}else{b.dataset.sure=1;b.textContent='Tap again to erase everything'}}});
+  $('#nm').oninput=e=>{S.name=e.target.value.trim();save()};
+  $('#co').onchange=e=>{S.course=e.target.value;save()};
+  $('#sz').onchange=e=>{S.size=e.target.value;save();size()};
+  const redo=()=>{const t=today();if(!t.c&&!(t.did||[]).length)delete t.long;save()};
+  $('#pl').onchange=e=>{S.plan=e.target.value;redo()};
+  $('#ey').onchange=e=>{S.eye=e.target.value;const t=today();if(t.long&&t.did&&FULL().every(x=>t.did.includes(x)))t.c=1;redo()};
+  $('#df').onchange=e=>{if(e.target.value){for(const g in GAMES)S.lv[g]=+e.target.value;save()}};
+}
+let shown=key();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&key()!==shown){shown=key();home()}});
+home();
+/* Tells the Android app this version started properly. Keep this last. */
+if(PHONE&&PHONE.ready)PHONE.ready();
+}
+</script></body></html>

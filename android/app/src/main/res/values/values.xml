@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Daily Learning</string>
+    <color name="page">#FFCB3D</color><color name="icon_bg">#0D4A52</color><bool name="lightBars">true</bool>
+    <style name="App" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowNoTitle">true</item><item name="android:windowActionBar">false</item>
+        <item name="android:windowBackground">@color/page</item><item name="android:statusBarColor">@color/page</item>
+        <item name="android:navigationBarColor">@color/page</item><item name="android:windowLightStatusBar">@bool/lightBars</item>
+    </style>
+</resources>
